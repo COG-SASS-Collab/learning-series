@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SASS–COG Soft Tissue Sarcoma Collaborative Learning Series</title>
+<meta name="description" content="A virtual forum for the SASS and COG soft tissue sarcoma communities: basic and translational science, unpublished work, and new collaborations.">
+<meta name="theme-color" content="#1a3575">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mailerlite.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img class="mark" src="icon.png" alt="" width="32" height="32"><span data-site="name">Working Group</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="#impact">Impact</a>
+      <a href="#leadership">Organizers</a>
+      <a href="#mailing">Mailing list</a>
+      <a class="btn small" href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <img class="hero-logo" src="logo.png" alt="SASS-COG Soft Tissue Sarcoma Collaboration logo" width="1400" height="321">
+      <h1 data-site="name">Collaborative Learning Series</h1>
+      <p class="lede" data-site="tagline"></p>
+      <div class="cta">
+        <a class="btn" href="#join">Join the series</a>
+        <a class="btn ghost" href="#mailing">Join the mailing list</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap section">
+    <h2>About this group</h2>
+    <div class="cols">
+      <div>
+        <p>The Collaborative Learning Series is a recurring virtual forum for investigators in soft tissue sarcoma, jointly organized for Strategic Advances in Sarcoma Science (SASS) and the Children's Oncology Group (COG) Soft Tissue Sarcoma Pathology-Biology Working Group.</p>
+        <p>Each session features basic and translational science, including ongoing and unpublished work, in a collegial setting. It is an educational space rather than a working group with deliverables: a place to try out ideas early, get feedback, and meet collaborators across institutions, disciplines and countries before ideas become formal studies or trials.</p>
+        <p class="note"><strong>Confidentiality.</strong> Participants are asked to treat unpublished data shared in sessions as confidential and not to share or reuse it without the presenter's permission.</p>
+      </div>
+      <aside class="card">
+        <h3>Our goals</h3>
+        <ol class="goals">
+          <li>Promote sharing of basic and translational science, including work in progress.</li>
+          <li>Strengthen collaboration between the SASS and COG communities, and between pediatric and adult sarcoma investigators.</li>
+          <li>Connect North American and international colleagues, and support early-career investigators.</li>
+        </ol>
+      </aside>
+    </div>
+    <div class="facts">
+      <div><strong>Format</strong><span>One-hour virtual session. Talks, Q&amp;A, then closing remarks on action items and collaborations.</span></div>
+      <div><strong>Content</strong><span>Alternating rhabdomyosarcoma (RMS) and non-rhabdomyosarcoma soft tissue sarcoma (NRSTS) talks.</span></div>
+      <div><strong>Cadence</strong><span>Quarterly to start, moving to every other month as interest grows. Timed to suit international speakers.</span></div>
+    </div>
+  </section>
+
+  <section id="events" class="band">
+    <div class="wrap section">
+      <div class="row-head">
+        <h2>Events</h2>
+        <div class="tools">
+          <a id="ics-sub" class="link" href="#" hidden>Subscribe (.ics)</a>
+          <a id="ics-all" class="link" href="#">Download upcoming (.ics)</a>
+        </div>
+      </div>
+
+      <div class="events-grid">
+        <div class="cal card" aria-label="Calendar">
+          <div class="cal-nav">
+            <button id="prev" aria-label="Previous month">‹</button>
+            <strong id="cal-title"></strong>
+            <button id="next" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-days" id="cal-days"></div>
+          <div class="cal-grid" id="cal-grid" role="grid"></div>
+          <p class="cal-hint" id="cal-hint">Days with a dot have an event. Click one to see it.</p>
+        </div>
+
+        <div>
+          <h3>Upcoming</h3>
+          <ul class="event-list" id="upcoming"></ul>
+          <h3 class="mt">Past events <small>(archive)</small></h3>
+          <ul class="event-list past" id="past"></ul>
+        </div>
+      </div>
+
+      <details class="gcal" id="gcal-wrap" hidden>
+        <summary>Show Google Calendar view</summary>
+        <iframe id="gcal" title="Google Calendar" loading="lazy"></iframe>
+      </details>
+    </div>
+  </section>
+
+  <section id="impact" class="wrap section">
+    <h2>Impact</h2>
+    <p>The series is meant to lead to real science. We track the collaborations, grant proposals and papers that grow out of these conversations.</p>
+    <div class="tiles" id="impact-tiles"></div>
+    <ul class="impact-list" id="impact-list"></ul>
+    <details class="card impact-form-wrap" id="impact-details">
+      <summary>Did the series help your work? Share an outcome</summary>
+      <form id="impact-form" class="form" novalidate>
+        <div class="grid2">
+          <label>Type *
+            <select name="type" required>
+              <option value="">Select…</option><option>New collaboration</option><option>Grant proposal / award</option>
+              <option>Paper / abstract</option><option>Other</option>
+            </select>
+          </label>
+          <label>Approximate date<input name="date" type="month"></label>
+        </div>
+        <label>Short description *<textarea name="description" rows="3" required placeholder="What happened, and what role did the series play?"></textarea></label>
+        <div class="grid2">
+          <label>People / groups involved<input name="people"></label>
+          <label>Link (paper, award page)<input name="link" type="url" placeholder="https://"></label>
+        </div>
+        <div class="grid2">
+          <label>Your name *<input name="name" required></label>
+          <label>Your email *<input name="email" type="email" required></label>
+        </div>
+        <label class="check"><input type="checkbox" name="public_ok"> OK to list this on the website (we'll confirm with you first)</label>
+        <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Submit outcome</button>
+        <p class="status" id="impact-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+  </section>
+
+  <section id="leadership" class="wrap section">
+    <h2>Organizers</h2>
+    <div class="people">
+      <!-- EDIT: add affiliations -->
+      <div class="card person"><div class="avatar">RS</div><strong>R. Taylor Sundby, MD</strong><span>Co-organizer</span></div>
+      <div class="card person"><div class="avatar">PO</div><strong>Patience Odeniyide, MD</strong><span>Co-organizer</span></div>
+    </div>
+    <p class="partners">Organized in partnership with <strong>Strategic Advances in Sarcoma Science (SASS)</strong> and the <strong>COG Soft Tissue Sarcoma Pathology-Biology Working Group</strong>. </p>
+  </section>
+
+  <section id="join" class="band alt">
+    <div class="wrap section narrow">
+      <h2>Join the series</h2>
+      <p>Open to clinicians and scientists at any career stage, in COG, SASS or neither, from any country. Tell us a bit about yourself and we'll send session details.</p>
+      <form id="interest-form" class="form" novalidate>
+        <div class="grid2">
+          <label>Full name *<input name="name" required autocomplete="name"></label>
+          <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+          <label>Institution / organization *<input name="institution" required autocomplete="organization"></label>
+          <label>I am a *
+            <select name="role" id="role" required>
+              <option value="">Select…</option>
+              <option>Researcher</option><option>Physician</option><option>Physician-scientist</option>
+            </select>
+          </label>
+          <label id="specialty-wrap" hidden>Physician specialty *
+            <select name="specialty" id="specialty" disabled>
+              <option value="">Select…</option>
+              <option>Pediatric oncologist</option><option>Medical oncologist</option><option>Surgeon</option>
+              <option>Radiation oncologist</option><option>Pathologist</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid2">
+          <label>Primary interest
+            <select name="interest"><option value="">Select…</option><option>Rhabdomyosarcoma</option><option>Non-rhabdomyosarcoma STS</option><option>Both</option></select>
+          </label>
+          <label>Affiliation with SASS / COG
+            <select name="affiliation"><option value="">Select…</option><option>SASS</option><option>COG</option><option>Both</option><option>Neither</option></select>
+          </label>
+        </div>
+        <label>Research focus<input name="focus" placeholder="e.g. fusion biology, preclinical models, spatial profiling"></label>
+        <label>Anything else, such as topics you would like to hear about?<textarea name="message" rows="4"></textarea></label>
+        <label class="check"><input type="checkbox" name="present"> I may be interested in presenting</label>
+        <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Submit</button>
+        <p class="status" id="interest-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="mailing" class="wrap section narrow">
+    <h2>Mailing list</h2>
+    <div class="ml-wrap">
+<div id="mlb2-49448289" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49448289">
+      <div class="ml-form-align-center ">
+        <div class="ml-form-embedWrapper embedForm">
+          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+            <div class="ml-form-embedContent" style=" ">
+                <h4>Stay in the loop</h4>
+                  <p>Session dates, speaker lineups and calls for presenters. Low volume, unsubscribe any time.</p>
+            </div>
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2844312/forms/205852109896156479/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                  <div class="ml-form-fieldRow ml-last-item">
+                    <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                      <!-- input -->
+                      <input aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Email" autocomplete="email">
+                      <!-- /input -->
+                      <!-- textarea -->
+                      <!-- /textarea -->
+                      <!-- select -->
+                      <!-- /select -->
+                      <!-- checkboxes -->
+            <!-- /checkboxes -->
+                      <!-- radio -->
+                      <!-- /radio -->
+                      <!-- countries -->
+                      <!-- /countries -->
+                    </div>
+                  </div>
+              </div>
+              <!-- Privacy policy -->
+              <!-- /Privacy policy -->
+<div class="ml-form-recaptcha ml-validate-required" style="float: left;">
+                <style type="text/css">
+  .ml-form-recaptcha {
+    margin-bottom: 20px;
+  }
+  .ml-form-recaptcha.ml-error iframe {
+    border: solid 1px #ff0000;
+  }
+  @media screen and (max-width: 480px) {
+    .ml-form-recaptcha {
+      width: 220px!important
+    }
+    .g-recaptcha {
+      transform: scale(0.78);
+      -webkit-transform: scale(0.78);
+      transform-origin: 0 0;
+      -webkit-transform-origin: 0 0;
+    }
+  }
+</style>
+  <script src="https://www.google.com/recaptcha/api.js"></script>
+  <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
+</div>
+              <input type="hidden" name="ml-submit" value="1">
+              <div class="ml-form-embedSubmit">
+                  <button type="submit" class="primary">Subscribe</button>
+                <button disabled="disabled" style="display: none;" type="button" class="loading">
+                  <div class="ml-form-embedSubmitLoad"></div>
+                  <span class="sr-only">Loading...</span>
+                </button>
+              </div>
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+          </div>
+          <div class="ml-form-successBody row-success" style="display: none">
+            <div class="ml-form-successContent">
+                <h4>Thank you!</h4>
+                  <p>You have successfully joined our subscriber list.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <script>
+    function ml_webform_success_49448289() {
+      var $ = ml_jQuery || jQuery;
+      $('.ml-subscribe-form-49448289 .row-success').show();
+      $('.ml-subscribe-form-49448289 .row-form').hide();
+    }
+      </script>
+      <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
+        <script>
+            fetch("https://assets.mailerlite.com/jsonp/2844312/forms/205852109896156479/takel")
+        </script>
+</div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div><img class="foot-icon" src="icon.png" alt="" width="40" height="40"><strong data-site="name"></strong><p data-site="tagline"></p></div>
+    <div>
+      <strong>Quick links</strong>
+      <a href="#about">About</a><a href="#events">Events</a><a href="#join">Join</a><a href="#mailing">Mailing list</a>
+    </div>
+    <div>
+      <strong>Contact</strong>
+      <a id="contact-link" href="#"></a>
+      <p>Established <span data-site="established"></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="events.js"></script>
+<script src="impact.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
