@@ -174,6 +174,28 @@
     });
   }
 
+  function sheetPost(fd, formName) {
+    var p = new URLSearchParams();
+    fd.forEach(function (v, k) { p.append(k, v); });
+    p.append("form", formName); p.append("submitted_at", new Date().toISOString());
+    return fetch(S.sheetEndpoint, { method: "POST", mode: "no-cors", body: p });
+  }
+  // Save to the sheet (if configured) and email via the form service (if configured).
+  // Succeeds if at least one of them worked.
+  function deliver(fd, formName, endpoint, subject) {
+    var jobs = [];
+    if (S.sheetEndpoint) jobs.push(sheetPost(fd, formName));
+    if (endpoint) {
+      var m = new FormData(); fd.forEach(function (v, k) { m.append(k, v); });
+      if (S.interestFormAccessKey) m.append("access_key", S.interestFormAccessKey);
+      m.append("subject", subject);
+      jobs.push(post(endpoint, m));
+    }
+    return Promise.all(jobs.map(function (pr) { return pr.then(function () { return true; }, function () { return false; }); })).then(function (r) {
+      if (!r.some(Boolean)) throw new Error("all failed");
+    });
+  }
+
   function mailtoFallback(subject, body) {
     window.location.href = "mailto:" + S.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
@@ -197,13 +219,11 @@
     send: function (f) {
       var fd = new FormData(f); fd.delete("botcheck");
       var ep = S.impactFormEndpoint || S.interestFormEndpoint;
-      if (!ep) {
+      if (!ep && !S.sheetEndpoint) {
         var body = ""; fd.forEach(function (v, k) { body += k + ": " + v + "\n"; });
         mailtoFallback("Impact report: " + S.name, body); return Promise.resolve();
       }
-      if (S.interestFormAccessKey) fd.append("access_key", S.interestFormAccessKey);
-      fd.append("subject", "New impact report: " + S.name);
-      return post(ep, fd);
+      return deliver(fd, "impact", ep, "New impact report: " + S.name);
     }
   });
 
@@ -212,14 +232,11 @@
     ok: "Thank you! We'll be in touch soon. Please also subscribe to the mailing list below to get session announcements.",
     send: function (f) {
       var fd = new FormData(f); fd.delete("botcheck");
-      
-      if (!S.interestFormEndpoint) {
+      if (!S.interestFormEndpoint && !S.sheetEndpoint) {
         var body = ""; fd.forEach(function (v, k) { body += k + ": " + v + "\n"; });
         mailtoFallback("Interest in joining " + S.name, body); return Promise.resolve();
       }
-      if (S.interestFormAccessKey) fd.append("access_key", S.interestFormAccessKey);
-      fd.append("subject", "New interest form: " + S.name);
-      return post(S.interestFormEndpoint, fd);
+      return deliver(fd, "interest", S.interestFormEndpoint, "New interest form: " + S.name);
     }
   });
 })();
