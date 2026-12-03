@@ -4,7 +4,7 @@
 window.SITE = {
   name: "SASS–COG Soft Tissue Sarcoma Collaborative Learning Series",          // working title; final name TBD
   tagline: "A virtual forum connecting the SASS and COG sarcoma communities to share emerging basic and translational science.",
-  contactEmail: "taylor.sundby@nemours.org",       // used for fallback + footer
+  contactEmail: ["taylor.sundby@nemours.org", "patience.odeniyide@inova.org"],      // used for fallback + footer
   established: "2027",
 
   // Where the two forms POST to. Leave "" to fall back to a mailto: link.
