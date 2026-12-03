@@ -140,6 +140,16 @@
     specWrap.hidden = !phys; specSel.disabled = !phys; specSel.required = phys; if (!phys) specSel.value = "";
   });
 
+  /* ---------- files ---------- */
+  var fl = document.getElementById("files-list");
+  (window.FILES || []).forEach(function (f) {
+    fl.insertAdjacentHTML("beforeend",
+      '<div class="card file">' + (f.preview ? '<img src="' + esc(f.preview) + '" alt="Preview of ' + esc(f.title) + '" loading="lazy">' : "") +
+      "<div><h3>" + esc(f.title) + "</h3><p>" + esc(f.description) + '</p><p class="meta">' + esc([f.format, f.size].filter(Boolean).join(" \u00b7 ")) +
+      '</p><a class="btn" href="' + esc(f.file) + '" download>Download</a></div></div>');
+  });
+  if (!(window.FILES || []).length) document.getElementById("files").hidden = true;
+
   /* ---------- impact tiles + list ---------- */
   var IMP = window.IMPACT || [];
   var kinds = [["collaboration", "Collaborations"], ["grant", "Grant proposals"], ["paper", "Papers & abstracts"], ["other", "Other outcomes"]];

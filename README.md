@@ -42,3 +42,6 @@ Tip: also email attendees a short "any collaborations, grants or papers from the
 3. Put that URL in `mailingListEndpoint`, set `mailingListEmailField: "fields[email]"` and `mailingListExtraFields: { "ml-submit": "1", "anticsrf": "true" }`.
 4. In MailerLite turn on double opt-in (Settings > Subscribe settings) and add your group/privacy text.
 5. Test with your own address after the site is live; the sender must be a verified domain/email.
+
+## 6. Files section
+Drop a file in `files/` and add an entry to `files.js` (title, description, path, format, size, optional preview image). If the list is empty the section hides itself.
