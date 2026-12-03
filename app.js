@@ -8,8 +8,10 @@
   document.querySelectorAll("[data-site]").forEach(function (el) {
     el.textContent = S[el.getAttribute("data-site")] || "";
   });
+  // contactEmail can be one address or a list; a mailto: link with several recipients emails all of them.
+  var CONTACTS = [].concat(S.contactEmail || []);
   var cl = document.getElementById("contact-link");
-  if (cl && S.contactEmail) { cl.href = "mailto:" + S.contactEmail; cl.textContent = S.contactEmail; }
+  if (cl && CONTACTS.length) { cl.href = "mailto:" + CONTACTS.join(","); cl.textContent = CONTACTS.join(", "); }
 
   /* ---------- mobile menu ---------- */
   var mb = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
@@ -197,7 +199,7 @@
   }
 
   function mailtoFallback(subject, body) {
-    window.location.href = "mailto:" + S.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = "mailto:" + CONTACTS.join(",") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
   function handle(form, statusEl, opts) {
@@ -209,7 +211,7 @@
       opts.send(form).then(function () {
         setStatus(statusEl, opts.ok, true); form.reset();
       }).catch(function () {
-        setStatus(statusEl, "Sorry, something went wrong. Please email " + S.contactEmail + " instead.", false);
+        setStatus(statusEl, "Sorry, something went wrong. Please email " + CONTACTS.join(" or ") + " instead.", false);
       }).then(function () { btn.disabled = false; });
     });
   }
