@@ -9,8 +9,12 @@ window.SITE = {
 
   // Where the two forms POST to. Leave "" to fall back to a mailto: link.
   // See README.md for 3 free options (Web3Forms, Formspree, Google Forms).
-  interestFormEndpoint: "",                  // e.g. "https://api.web3forms.com/submit"
-  interestFormAccessKey: "",                 // Web3Forms only: your access key
+  interestFormEndpoint: "https://api.web3forms.com/submit",                  // e.g. "https://api.web3forms.com/submit"
+  interestFormAccessKey: "af018f27-a9bb-4a13-8085-e6aa89ac4739",                 // Web3Forms only: your access key
+
+  // Google Sheet logging (Apps Script web app URL ending in /exec). See README.md section 7.
+  // Both forms write a row to the sheet; Web3Forms above still emails you a copy.
+  sheetEndpoint: "https://script.google.com/macros/s/AKfycbya_RxlxaIHcC9PL4whaZHqFl4IwUBgsvAy0zwH3SL74khoBd4n4Y1zfiXLsMZnA4bf/exec",
 
   // Impact form. Leave "" to reuse the interest form endpoint (same access key).
   impactFormEndpoint: "",
