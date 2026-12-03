@@ -45,3 +45,12 @@ Tip: also email attendees a short "any collaborations, grants or papers from the
 
 ## 6. Files section
 Drop a file in `files/` and add an entry to `files.js` (title, description, path, format, size, optional preview image). If the list is empty the section hides itself.
+
+## 7. Log submissions to a Google Sheet (free)
+1. Create a new Google Sheet (e.g. "SASS-COG series roster"). Share it with Patience.
+2. In the sheet: Extensions > Apps Script. Delete the default code, paste in `apps-script/Code.gs`, click Save.
+3. Deploy > New deployment > type "Web app". Execute as: **Me**. Who has access: **Anyone**. Deploy, then authorize (Advanced > Go to project > Allow).
+4. Copy the Web app URL (ends in `/exec`) into `sheetEndpoint` in `config.js`.
+5. Submit a test on the live site: a row appears on the "Members" tab (join form) or "Impact" tab (outcome form). Tabs and headers are created automatically.
+If you edit the script later: Deploy > Manage deployments > edit > New version.
+The sheet stays private to your Google account; the web app URL only accepts new rows.
