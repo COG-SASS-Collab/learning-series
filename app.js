@@ -63,7 +63,7 @@
   var pasts = EVENTS.filter(function (e) { return e.date < todayStr; }).reverse();
   ups.forEach(function (e) { up.appendChild(card(e)); });
   pasts.forEach(function (e) { past.appendChild(card(e)); });
-  if (!ups.length) up.innerHTML = '<li class="empty">No upcoming events scheduled. Join the mailing list to hear first.</li>';
+  if (!ups.length) up.innerHTML = '<li class="empty">No upcoming events scheduled yet. Join the series to hear first.</li>';
   if (!pasts.length) past.innerHTML = '<li class="empty">No past events yet.</li>';
 
   /* ---------- .ics ---------- */
@@ -152,6 +152,31 @@
   });
   if (!(window.FILES || []).length) document.getElementById("files").hidden = true;
 
+  /* ---------- partners, leadership, sponsors, advocacy ---------- */
+  var PT = window.PARTNERS || {};
+  function linkCard(x) {
+    var inner = (x.logo ? '<img src="' + esc(x.logo) + '" alt="" loading="lazy">' : "") + "<strong>" + esc(x.name) + "</strong>" + (x.note ? "<span>" + esc(x.note) + "</span>" : "");
+    return x.url ? '<a class="card link-card" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<div class="card link-card">' + inner + "</div>";
+  }
+  function fillList(listId, wrapId, items) {
+    var wrap = document.getElementById(wrapId);
+    if (!items || !items.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    document.getElementById(listId).innerHTML = items.map(linkCard).join("");
+  }
+  fillList("org-list", "org-wrap", PT.organizations);
+  fillList("sponsor-list", "sponsor-wrap", PT.sponsors);
+  fillList("advocacy-list", "advocacy-wrap", PT.advocacy);
+  if (!(PT.organizations || []).length && !(PT.sponsors || []).length && !(PT.advocacy || []).length) document.getElementById("partners").hidden = true;
+  var lead = PT.leadership || [];
+  if (lead.length) {
+    document.getElementById("support-wrap").hidden = false;
+    document.getElementById("support-list").innerHTML = lead.map(function (p) {
+      var ini = p.name.replace(/,.*$/, "").split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join("").toUpperCase();
+      return '<div class="card person"><div class="avatar">' + esc(ini) + "</div><strong>" + esc(p.name) + "</strong><span>" + esc([p.role, p.org].filter(Boolean).join(" \u00b7 ")) + "</span></div>";
+    }).join("");
+  }
+
   /* ---------- impact tiles + list ---------- */
   var IMP = window.IMPACT || [];
   var kinds = [["collaboration", "Collaborations"], ["grant", "Grant proposals"], ["paper", "Papers & abstracts"], ["other", "Other outcomes"]];
@@ -231,7 +256,7 @@
 
   var interest = document.getElementById("interest-form");
   handle(interest, document.getElementById("interest-status"), {
-    ok: "Thank you! We'll be in touch soon. Please also subscribe to the mailing list below to get session announcements.",
+    ok: "Thank you! We'll be in touch soon with session details.",
     send: function (f) {
       var fd = new FormData(f); fd.delete("botcheck");
       if (!S.interestFormEndpoint && !S.sheetEndpoint) {
