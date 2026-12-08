@@ -3,7 +3,7 @@
    ------------------------------------------------------------------ */
 window.SITE = {
   name: "SASS–COG Soft Tissue Sarcoma Collaborative Learning Series",          // working title; final name TBD
-  tagline: "A virtual forum connecting the SASS and COG sarcoma communities to share emerging basic and translational science.",
+  tagline: "A virtual forum where SASS and COG investigators share basic and translational soft tissue sarcoma science, including work in progress, and find new collaborators.",
   contactEmail: ["taylor.sundby@nemours.org", "patience.odeniyide@inova.org"],      // used for fallback + footer
   established: "2027",
 
