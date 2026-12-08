@@ -132,3 +132,15 @@ nav a{color:#dfe8ff;text-decoration:none;font-size:.95rem} nav a:hover{color:#ff
 .file p{margin:.3em 0 .8em}
 .file .meta{font-size:.85rem;color:var(--muted);margin:0 0 14px}
 @media (max-width:640px){.file{grid-template-columns:1fr}}
+
+.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.link-card{display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink)}
+.link-card strong{color:var(--navy-d)} .link-card span{color:var(--muted);font-size:.9rem}
+a.link-card:hover{border-color:var(--accent);box-shadow:0 0 0 3px #2f80ed22}
+.link-card img{max-height:56px;max-width:100%;object-fit:contain;justify-self:start;margin-bottom:6px}
+.partners a{color:var(--navy)}
+
+.marks{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 10px 4px 5px}
+.marks .mark{width:32px;height:32px;border-radius:50%;background:transparent}
+.marks .mark.sun{border-radius:0}
+.foot-marks{display:inline-flex;margin-bottom:12px}
