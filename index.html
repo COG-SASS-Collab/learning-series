@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#1a3575">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="mailerlite.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +22,7 @@
       <a href="#files">Files</a>
       <a href="#impact">Impact</a>
       <a href="#leadership">Organizers</a>
-      <a href="#mailing">Mailing list</a>
+      <a href="#partners">Partners</a>
       <a class="btn small" href="#join">Join</a>
     </nav>
   </div>
@@ -37,7 +36,6 @@
       <p class="lede" data-site="tagline"></p>
       <div class="cta">
         <a class="btn" href="#join">Join the series</a>
-        <a class="btn ghost" href="#mailing">Join the mailing list</a>
       </div>
     </div>
   </section>
@@ -149,7 +147,26 @@
 <div class="card person"><div class="avatar">RS</div><strong>R. Taylor Sundby, MD</strong><span>Co-organizer · Nemours Children's Health</span></div>
 <div class="card person"><div class="avatar">PO</div><strong>Patience Odeniyide, MD</strong><span>Co-organizer · INOVA</span></div>
     </div>
-    <p class="partners">Organized in partnership with <strong>Strategic Advances in Sarcoma Science (SASS)</strong> and the <strong>COG Soft Tissue Sarcoma Pathology-Biology Working Group</strong>. </p>
+    <div id="support-wrap" hidden>
+      <h3 class="mt">Supporting leadership</h3>
+      <div class="people" id="support-list"></div>
+    </div>
+    <p class="partners">Organized in partnership with <a href="https://sarctrials.org/?p=6640" target="_blank" rel="noopener"><strong>Strategic Advances in Sarcoma Science (SASS)</strong></a> and the <a href="https://childrensoncologygroup.org/about/childhood-cancers/soft-tissue-sarcoma/" target="_blank" rel="noopener"><strong>COG Soft Tissue Sarcoma Pathology-Biology Working Group</strong></a>.</p>
+  </section>
+
+  <section id="partners" class="band">
+    <div class="wrap section">
+      <h2>Partners &amp; links</h2>
+      <div id="org-wrap"><div class="link-grid" id="org-list"></div></div>
+      <div id="sponsor-wrap" hidden>
+        <h3 class="mt">Sponsors</h3>
+        <div class="link-grid" id="sponsor-list"></div>
+      </div>
+      <div id="advocacy-wrap" hidden>
+        <h3 class="mt">Patient advocacy groups &amp; foundations</h3>
+        <div class="link-grid" id="advocacy-list"></div>
+      </div>
+    </div>
   </section>
 
   <section id="join" class="band alt">
@@ -165,6 +182,7 @@
             <select name="role" id="role" required>
               <option value="">Select…</option>
               <option>Researcher</option><option>Physician</option><option>Physician-scientist</option>
+              <option>Industry</option><option>Foundation</option><option>Patient Advocate</option>
             </select>
           </label>
           <label id="specialty-wrap" hidden>Physician specialty *
@@ -193,95 +211,6 @@
     </div>
   </section>
 
-  <section id="mailing" class="wrap section narrow">
-    <h2>Mailing list</h2>
-    <div class="ml-wrap">
-<div id="mlb2-49448289" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49448289">
-      <div class="ml-form-align-center ">
-        <div class="ml-form-embedWrapper embedForm">
-          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
-            <div class="ml-form-embedContent" style=" ">
-                <h4>Stay in the loop</h4>
-                  <p>Session dates, speaker lineups and calls for presenters. Low volume, unsubscribe any time.</p>
-            </div>
-            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2844312/forms/205852109896156479/subscribe" data-code="" method="post" target="_blank">
-              <div class="ml-form-formContent">
-                  <div class="ml-form-fieldRow ml-last-item">
-                    <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
-                      <!-- input -->
-                      <input aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Email" autocomplete="email">
-                      <!-- /input -->
-                      <!-- textarea -->
-                      <!-- /textarea -->
-                      <!-- select -->
-                      <!-- /select -->
-                      <!-- checkboxes -->
-            <!-- /checkboxes -->
-                      <!-- radio -->
-                      <!-- /radio -->
-                      <!-- countries -->
-                      <!-- /countries -->
-                    </div>
-                  </div>
-              </div>
-              <!-- Privacy policy -->
-              <!-- /Privacy policy -->
-<div class="ml-form-recaptcha ml-validate-required" style="float: left;">
-                <style type="text/css">
-  .ml-form-recaptcha {
-    margin-bottom: 20px;
-  }
-  .ml-form-recaptcha.ml-error iframe {
-    border: solid 1px #ff0000;
-  }
-  @media screen and (max-width: 480px) {
-    .ml-form-recaptcha {
-      width: 220px!important
-    }
-    .g-recaptcha {
-      transform: scale(0.78);
-      -webkit-transform: scale(0.78);
-      transform-origin: 0 0;
-      -webkit-transform-origin: 0 0;
-    }
-  }
-</style>
-  <script src="https://www.google.com/recaptcha/api.js"></script>
-  <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
-</div>
-              <input type="hidden" name="ml-submit" value="1">
-              <div class="ml-form-embedSubmit">
-                  <button type="submit" class="primary">Subscribe</button>
-                <button disabled="disabled" style="display: none;" type="button" class="loading">
-                  <div class="ml-form-embedSubmitLoad"></div>
-                  <span class="sr-only">Loading...</span>
-                </button>
-              </div>
-              <input type="hidden" name="anticsrf" value="true">
-            </form>
-          </div>
-          <div class="ml-form-successBody row-success" style="display: none">
-            <div class="ml-form-successContent">
-                <h4>Thank you!</h4>
-                  <p>You have successfully joined our subscriber list.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  <script>
-    function ml_webform_success_49448289() {
-      var $ = ml_jQuery || jQuery;
-      $('.ml-subscribe-form-49448289 .row-success').show();
-      $('.ml-subscribe-form-49448289 .row-form').hide();
-    }
-      </script>
-      <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
-        <script>
-            fetch("https://assets.mailerlite.com/jsonp/2844312/forms/205852109896156479/takel")
-        </script>
-</div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -289,7 +218,7 @@
     <div><img class="foot-icon" src="icon.png" alt="" width="40" height="40"><strong data-site="name"></strong><p data-site="tagline"></p></div>
     <div>
       <strong>Quick links</strong>
-      <a href="#about">About</a><a href="#events">Events</a><a href="#files">Files</a><a href="#join">Join</a><a href="#mailing">Mailing list</a>
+      <a href="#about">About</a><a href="#events">Events</a><a href="#files">Files</a><a href="#partners">Partners</a><a href="#join">Join</a>
     </div>
     <div>
       <strong>Contact</strong>
@@ -303,6 +232,7 @@
 <script src="events.js"></script>
 <script src="impact.js"></script>
 <script src="files.js"></script>
+<script src="partners.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
